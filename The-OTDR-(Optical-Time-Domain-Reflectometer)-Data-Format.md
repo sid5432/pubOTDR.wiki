@@ -27,8 +27,9 @@ where **my_otdr_file.sor** is the OTDR SOR file.  It will print the parsed infor
 There are actually two main versions of the OTDR SOR files.  The earlier version is from Bellcore (the 1.x versions), the new version is 2.x.  The files are binary data filies; **all values are encoded as little-endian signed or unsigned integers**, with floating-point values represented as scaled integers (i.e., the integers are multiplied by some factor, typically some power of 10, to become the actual value).   Floating-point numbers are not used,
 
 In both version, the data is arranged in _blocks_; some are required, some are optional.  They are:
-* _Map block_ (required): <code>Map</code>
-* _General parameters block_ (required): <code>GenParams</code>
+<ul>
+<li> _Map block_ (required): <code>Map</code></li>
+<li> _General parameters block_ (required): <code>GenParams</code></li>
 <li> <i>Supplier parameters block</i> (required): <code>SupParams</code></li>
 <li> <i>Fixed parameters block</i> (required): <code>FxdParams</code></li>
 <li> <i>Key events block</i> (required if data point block is not present): <code>KeyEvents</code></li>
@@ -234,13 +235,17 @@ The first two bytes following the header is a unsigned integer that is the total
 The event number count starts from 1.  The distances are represented as unsigned integers, and handled similar to the distances in the fixed parameters block:
 
 <pre><code>
-  (real/displayed distance in kilometers) = (integer value) &times; 2&times10<sup>-5</sup> &times; 1.498962239 / (refractive index)
+  (real/displayed distance in kilometers) = (integer value) &times; 2&times; 10<sup>-5</sup> &times; 1.498962239 / (refractive index)
 </code></pre>
 
 Slope, splice loss, and reflection loss are all <i>signed</i> integers, and are multiplied by 0.001 to become dB/km (for slope) and dB.
 
 Event type is represented by a string of the form <b><i>nx</i>9999LS</b>, where <i>n</i> and <i>x</i> are single characters. <i>x</i> appears to represents (or correlate with) the "mode" in which the event was added or declared.  When
-<li><i>x</i> is 'A', it is manual mode, otherwise it is auto mode.  <i>x</i> can be the characters 'E', 'F', 'M', or 'D', but I have not discovered what they signify, except that 'E' appears to signify the end of the fiber.
+
+<ul>
+<li> <i>x</i> is 'A', it is manual mode, otherwise it is auto mode.</li>  
+<li> <i>x</i> can be the characters 'E', 'F', 'M', or 'D', but I have not discovered what they signify, except that 'E' appears to signify the end of the fiber.</li>
+</ul>
 
 The <i>n</i> character is a number: 0, 1, or 2: 0 is a loss or gain in power; 1 is a reflection, and 2 means that it is a "multiple event".
 
@@ -260,7 +265,7 @@ Following the end of all event records is 22 bytes.  These are encoded as follow
 The total loss integer and ORL values are multiplied by 0.001 to become dB.  The fiber start position and fiber length are handled the same way as before, namely:
 
 <pre><code>
-  (real/displayed distance in kilometers) = (integer value) &times; 2&times10<sup>-5</sup> &times; 1.498962239 / (refractive index)
+  (real/displayed distance in kilometers) = (integer value) &times; 2&times; 10<sup>-5</sup> &times; 1.498962239 / (refractive index)
 </code></pre>
 
 Note that the fiber start position can be a negative number.  In all examples that I've seen, the last 8 bytes are just duplicates of the fiber start position and the fiber length.
