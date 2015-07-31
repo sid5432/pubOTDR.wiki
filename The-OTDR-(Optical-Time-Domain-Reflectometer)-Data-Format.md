@@ -28,8 +28,8 @@ There are actually two main versions of the OTDR SOR files.  The earlier version
 
 In both version, the data is arranged in _blocks_; some are required, some are optional.  They are:
 <ul>
-<li> _Map block_ (required): <code>Map</code></li>
-<li> _General parameters block_ (required): <code>GenParams</code></li>
+<li> <i>Map block</i> (required): <code>Map</code></li>
+<li> <i>General parameters block</i> (required): <code>GenParams</code></li>
 <li> <i>Supplier parameters block</i> (required): <code>SupParams</code></li>
 <li> <i>Fixed parameters block</i> (required): <code>FxdParams</code></li>
 <li> <i>Key events block</i> (required if data point block is not present): <code>KeyEvents</code></li>
