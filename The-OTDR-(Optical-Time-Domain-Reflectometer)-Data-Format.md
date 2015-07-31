@@ -18,7 +18,7 @@ For the impatient, I have written a simple program [pubOTDR](https://github.com/
 
 To run the program (in Linux), open a terminal and run the program:
 
-      `% read_otdr.pl my_otdr_file.sor`
+      % read_otdr.pl my_otdr_file.sor
 
 where **my_otdr_file.sor** is the OTDR SOR file.  It will print the parsed information on the screen and dump the trace data into the file **my_otdr_file-trace.dat**.
 
