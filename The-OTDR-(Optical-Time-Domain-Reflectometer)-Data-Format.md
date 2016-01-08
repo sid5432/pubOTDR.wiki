@@ -1,4 +1,4 @@
-_(Last Revised 2015-07-31)_
+_(Last Revised 2016-01-04)_
 
 > (This is a copy of the [posting](http://morethanfootnotes.blogspot.com/2015/07/the-otdr-optical-time-domain.html?view=sidebar) of my blog)
 
@@ -299,8 +299,31 @@ There are hints in the public that suggest that an additional scaling factor mig
 
 <h2>
 The checksum block</h2>
-The checksum block also starts with a 'Cksum\0' header in the 2.x format, and is absent in the 1.x format.  The checksum value itself is 2 bytes.  I have not been able uncover what algorithm is used to calculate the checksum, but it does not appear to be CRC16. 
+The checksum block also starts with a 'Cksum\0' header in the 2.x format, and is absent in the 1.x format.  The checksum value itself is 2 bytes (16-bits).  The algorithm for calculating the checksum uses a particular 16-bit CRC (cyclic redundancy check) algorithm (or function). For the reader who is not familiar with CRC algorithms, please see the excellent article <a href="http://www.zlib.net/crc_v3.txt">A Painless Guide to CRC Error Detection Algorithms</a> by Ross N. Williams (1993).  The specific flavor used for the OTDR SOR format is sometimes known as "<b>CRC-16/CCITT-FALSE</b>" (for a catalog of different CRC-16 algorithms, please see <a href="http://reveng.sourceforge.net/crc-catalogue/16.htm">Catalogue of parametrised CRC algorithms with 16 bits</a>).
 
+<blockquote>
+For a Perl implementation of CRC functions, please see the <a href="http://search.cpan.org/~olimaul/Digest-CRC-0.21/lib/Digest/CRC.pm">Digest::CRC</a> module; for a Python implementation, please see the <a href="http://crcmod.sourceforge.net/">crcmod</a> module.
+</blockquote>
+
+Since there are several variants of the CRC-16 algorithm, and there is some confusion of the names and exact definitions, I will spell out the exact parameters below, following the convention in the <i>Painless Guide</i> document:
+
+<ul>
+<li> Width: <code>16</code></li>
+<li> Poly: <code>0x1021</code></li>
+<li> Init: <code>0xFFFF</code></li>
+<li> RefIn: <code>False</code></li>
+<li> RefOut: <code>False</code></li>
+<li> XorOut: <code>0x0000</code></li>
+<li> Check: <code><b>0x29B1</b></code> (with an input string of "123456789")</li>
+</ul>
+
+The last item is useful for checking whether the implementation you use is the correct one: when given the string "12345789", the checksum should come out to be "0x29B1".
+
+The exact algorithm for calculating the checksum (for both version 1.x and 2.x) is as follows: take the whole content of the file, including the 'Cksum\0' header, as one huge binary string, and calculate the checksum on this string.  The check sum will be two bytes (16-bits), which is then appended to the file (following the 'Cksum\0' header).  However, the two bytes need to be <i>swapped</i> because the convention in the SOR file is to store numbers in little endian byte order. For example, if the checksum is 0xD680, the last two bytes of the SOR file are 0x80, 0xD6.
+
+This turns out to be very awkward in some ways. A very interesting property of the CRC algorithm is that, if you were to append the two bytes of the 16-bit checksum to the file (or string) and then run the CRC function on it, the checksum will be zero! But this only works if the checksum is appended in big endian byte order.  Said another way, take last two bytes of the SOR file, swap them, and run the checksum function on it.  If the checksum is zero, then everything is okay (or rather, is <i>most likely</i> to be okay; the CRC error detection code will detect most spare errors, but it doesn't detect <i>all</i> errors after all).  It would have been nice if the byte-swapping of the two checksum bytes were not necessary.
+
+One last word of caution: I have check this CRC-16 algorithm against many versions of 1.x and 2.x files; with the exception of only two sample files from one particular vendor, all of them check out, so I believe that the algorithm is correct.
 
 <h2>
 Closing Remarks</h2>
