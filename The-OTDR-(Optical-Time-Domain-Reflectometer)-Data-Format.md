@@ -1,6 +1,6 @@
-_(Last Revised 2016-01-16)_
+_(Last Revised 2016-01-04)_
 
-> (This is an old copy (from early January 4, 2016), of the [posting](http://morethanfootnotes.blogspot.com/2015/07/the-otdr-optical-time-domain.html?view=sidebar) of my blog.  There have been some major changes and corrections since that last update.  Please see my blog posting for the up-to-date version.)
+> This is an old copy (from early January 4, 2016), of the [posting](http://morethanfootnotes.blogspot.com/2015/07/the-otdr-optical-time-domain.html?view=sidebar) of my blog.  There have been some major changes and corrections since that last update.  Please see my blog posting for the up-to-date version.
 
 ## Introduction
 
